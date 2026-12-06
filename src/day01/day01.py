@@ -1,4 +1,4 @@
-from typing import Counter
+from collections import Counter
 
 
 def parse_input(file_name: str) -> list[int]:
@@ -11,7 +11,7 @@ def parse_input(file_name: str) -> list[int]:
     return result
 
 
-def compute(packages_list: list[int]) -> int:
+def part_1(packages_list: list[int]) -> int:
     counts: Counter[int] = Counter(packages_list)
 
     most_common = counts.most_common(3)
@@ -22,7 +22,20 @@ def compute(packages_list: list[int]) -> int:
         
     return result
 
+def part_2(packages_list: list[int]) -> int:
+    counts: Counter[int] = Counter(packages_list)
+
+    most_common = counts.most_common()
+    most_common.reverse()
+    
+    result = 1
+    for elem in most_common[0:3]:
+        result = result * elem[0]
+        
+    return result
+
 
 if __name__ == '__main__':
     packages: list[int] = parse_input("input.txt")
-    print(compute(packages))
+    print(f"PART 1:", part_1(packages))
+    print(f"PART 2:", part_2(packages))
